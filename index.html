@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodConnect</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .bank {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>FoodConnect</h1>
+
+    <p>
+        Connect restaurants with food banks.
+    </p>
+
+    <form id="foodForm">
+
+        <input
+            type="text"
+            id="foodName"
+            placeholder="Food Name"
+            required
+        >
+
+        <input
+            type="number"
+            id="quantity"
+            placeholder="Quantity"
+            required
+        >
+
+        <button type="submit">
+            Analyze Food
+        </button>
+
+    </form>
+
+    <div id="results"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
