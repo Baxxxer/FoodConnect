@@ -1,0 +1,27 @@
+function categorizeFood(food) {
+  food = food.toLowerCase();
+
+  if (
+    food.includes("apple") ||
+    food.includes("banana") ||
+    food.includes("orange")
+  ) {
+    return "Produce";
+  }
+
+  if (
+    food.includes("bread") ||
+    food.includes("bagel")
+  ) {
+    return "Bakery";
+  }
+
+  if (
+    food.includes("chicken") ||
+    food.includes("beef")
+  ) {
+    return "Protein";
+  }
+
+  return "Other";
+}
