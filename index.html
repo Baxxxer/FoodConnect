@@ -1,23 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>My First GitHub App</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
-    button { font-size: 20px; padding: 10px 20px; cursor: pointer; }
-  </style>
-</head>
-<body>
-  <h1>Click Counter App</h1>
-  <p>Count: <span id="count">0</span></p>
-  <button onclick="increase()">Click Me</button>
+<h2>FoodConnect</h2>
 
-  <script>
-    let count = 0;
-    function increase() {
-      count++;
-      document.getElementById('count').innerText = count;
-    }
-  </script>
-</body>
-</html>
+<form id="foodForm">
+  <input
+    type="text"
+    id="foodName"
+    placeholder="Enter available food"
+    required
+  />
+
+  <input
+    type="number"
+    id="quantity"
+    placeholder="Quantity"
+    required
+  />
+
+  <button type="submit">Analyze Food</button>
+</form>
+
+<div id="results"></div>
