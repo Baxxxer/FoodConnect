@@ -1,114 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoodConnect</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-
-        h1 {
-            color: #2e7d32;
-            text-align: center;
-        }
-
-        .container {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            box-sizing: border-box;
-        }
-
-        button {
-            background-color: #2e7d32;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        button:hover {
-            background-color: #1b5e20;
-        }
-
-        #results {
-            margin-top: 25px;
-        }
-
-        .feature-box {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #e8f5e9;
-            border-radius: 6px;
-        }
-    </style>
+    <meta charset="UTF-8">
 </head>
 <body>
 
-<div class="container">
+    <h1>FoodConnect</h1>
 
-    <h1>🍎 FoodConnect</h1>
-
-    <p>
-        Connect restaurants with local food banks and reduce food waste.
-    </p>
-
-    <div class="feature-box">
-        ✅ Restaurants enter extra food<br>
-        ✅ AI categorizes food donations<br>
-        ✅ Nearby food banks are recommended<br>
-        ✅ Restaurants can connect with food banks
-    </div>
-
-    <h2>Restaurant Donation Form</h2>
+    <p>Enter surplus food below.</p>
 
     <form id="foodForm">
+        <label>Food Name:</label><br>
+        <input type="text" id="foodName" required>
+        <br><br>
 
-        <input
-            type="text"
-            id="foodName"
-            placeholder="Enter food item (Example: Bread, Apples, Chicken)"
-            required
-        >
+        <label>Quantity:</label><br>
+        <input type="number" id="quantity" required>
+        <br><br>
 
-        <input
-            type="number"
-            id="quantity"
-            placeholder="Quantity Available"
-            required
-        >
-<select id="foodBank" required>
-    <option value="">Select a Food Bank</option>
-    <option value="St. Mary's Food Bank">St. Mary's Food Bank</option>
-    <option value="United Food Bank">United Food Bank</option>
-    <option value="Phoenix Rescue Mission">Phoenix Rescue Mission</option>
-</select>
-        <button type="submit">
-            Analyze Food
-        </button>
-
+        <button type="submit">Analyze Food</button>
     </form>
+
+    <hr>
 
     <div id="results"></div>
 
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
