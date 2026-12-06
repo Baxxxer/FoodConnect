@@ -25,3 +25,69 @@ function categorizeFood(food) {
 
   return "Other";
 }
+const foodBanks = [
+  {
+    name: "St. Mary's Food Bank",
+    distance: "2.3 miles"
+  },
+  {
+    name: "Phoenix Rescue Mission",
+    distance: "4.1 miles"
+  },
+  {
+    name: "United Food Bank",
+    distance: "6.7 miles"
+  }
+];
+function showFoodBanks() {
+  let html = "<h3>Nearby Food Banks</h3>";
+
+  foodBanks.forEach(bank => {
+    html += `
+      <div>
+        <strong>${bank.name}</strong>
+        <p>${bank.distance}</p>
+      </div>
+    `;
+  });
+
+  return html;
+}
+function createMatches(food) {
+  return `
+    <button onclick="connectDonation()">
+      Connect Donation
+    </button>
+  `;
+}
+
+function connectDonation() {
+  alert(
+    "Donation request sent to selected food bank!"
+  );
+}
+document
+  .getElementById("foodForm")
+  .addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const food =
+      document.getElementById("foodName").value;
+
+    const quantity =
+      document.getElementById("quantity").value;
+
+    const category =
+      categorizeFood(food);
+
+    document.getElementById("results").innerHTML = `
+      <h3>Food Analysis</h3>
+      <p><strong>Food:</strong> ${food}</p>
+      <p><strong>Quantity:</strong> ${quantity}</p>
+      <p><strong>Category:</strong> ${category}</p>
+
+      ${showFoodBanks()}
+
+      ${createMatches(food)}
+    `;
+  });
