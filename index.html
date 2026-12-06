@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My First GitHub App</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    button { font-size: 20px; padding: 10px 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Click Counter App</h1>
+  <p>Count: <span id="count">0</span></p>
+  <button onclick="increase()">Click Me</button>
+
+  <script>
+    let count = 0;
+    function increase() {
+      count++;
+      document.getElementById('count').innerText = count;
+    }
+  </script>
+</body>
+</html>
