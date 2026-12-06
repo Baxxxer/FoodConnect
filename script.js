@@ -1,36 +1,66 @@
-const foodBanks = [
-  {
-    name: "St. Mary's Food Bank",
-    distance: "2.3 miles"
-  },
-  {
-    name: "United Food Bank",
-    distance: "5.1 miles"
-  },
-  {
-    name: "Phoenix Rescue Mission",
-    distance: "6.7 miles"
-  }
-];
+const form = document.getElementById('foodForm');
+const results = document.getElementById('results');
 
-function categorizeFood(food) {
-  food = food.toLowerCase();
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
 
-  if (
-    food.includes("apple") ||
-    food.includes("banana") ||
-    food.includes("orange") ||
-    food.includes("lettuce") ||
-    food.includes("tomato")
-  ) {
-    return "Produce";
-  }
+    const food = document.getElementById('foodName').value;
+    const quantity = document.getElementById('quantity').value;
 
-  if (
-    food.includes("bread") ||
-    food.includes("bagel") ||
-    food.includes("muffin")
-  ) {
+    let category = "Other";
+
+    const lowerFood = food.toLowerCase();
+
+    if (
+        lowerFood.includes("apple") ||
+        lowerFood.includes("banana") ||
+        lowerFood.includes("orange")
+    ) {
+        category = "Produce";
+    }
+
+    else if (
+        lowerFood.includes("bread") ||
+        lowerFood.includes("bagel")
+    ) {
+        category = "Bakery";
+    }
+
+    else if (
+        lowerFood.includes("chicken") ||
+        lowerFood.includes("beef")
+    ) {
+        category = "Protein";
+    }
+
+    results.innerHTML = `
+        <h2>Food Analysis</h2>
+
+        <p><strong>Food:</strong> ${food}</p>
+
+        <p><strong>Quantity:</strong> ${quantity}</p>
+
+        <p><strong>AI Category:</strong> ${category}</p>
+
+        <h3>Nearby Food Banks</h3>
+
+        <button onclick="alert('Donation request sent to St. Mary\\'s Food Bank!')">
+            St. Mary's Food Bank
+        </button>
+
+        <br><br>
+
+        <button onclick="alert('Donation request sent to United Food Bank!')">
+            United Food Bank
+        </button>
+
+        <br><br>
+
+        <button onclick="alert('Donation request sent to Phoenix Rescue Mission!')">
+            Phoenix Rescue Mission
+        </button>
+    `;
+});
     return "Bakery";
   }
 
